@@ -101,6 +101,7 @@ button.main{background:var(--accent);border-color:#e46a4d;font-weight:700;letter
   <div class="zone" id="zClosed" style="left:0;top:0;width:338px;height:487px"><span class="lbl">Suprimentos fechados</span>
     <div id="cDeck" style="position:absolute;left:12px;top:22px"></div>
     <div id="cDisc" style="position:absolute;left:118px;top:22px"></div>
+    <button id="bRulesTxt" class="main" style="position:absolute;left:228px;top:22px;width:100px;height:44px">📖 Regras</button>
     <div id="cRow" style="position:absolute;left:8px;top:178px;width:326px;display:flex;flex-wrap:wrap;gap:6px 6px"></div>
   </div>
   <!-- Suprimentos abertos -->
@@ -201,7 +202,7 @@ const CHARACTERS = {
 const LORE_INTRO = 'Numa noite sem lua, o céu se rasgou e criaturas demoníacas começaram a atravessar para a Terra. As cidades caíram em poucos dias, e o que sobrou são ruas vazias, florestas escuras e portais que ainda queimam no horizonte. Não há exército nem ajuda a caminho: só você, o que conseguir carregar e a esperança de encontrar um lugar melhor. Explore, saqueie, lute só quando precisar e, acima de tudo, sobreviva.';
 
 /* Mercado aberto (pilhas com quantidade). Total 23: 7 comida, 7 água e 3 de cada dos demais. */
-const OPEN_SUPPLY = { spam: 7, agua: 7, botas: 3, pedecabra: 3, pilhas: 3 };
+const OPEN_SUPPLY = { spam: 5, agua: 5, botas: 3, pedecabra: 3, pilhas: 3 };
 /* Mercado fechado: 50 cartas (distribuição provisória das 3 cartas enviadas). */
 const CLOSED_SUPPLY = {   // 50 cartas: 4 água, 4 carne, 5 bandagens, 2 pistolas, 2 canivetes, 1 de cada das demais
   agua1: 4, spam1: 4, pistola: 4, canivete: 2,
@@ -983,6 +984,32 @@ document.addEventListener('click', e => {
 $('bNext').onclick = nextStep;
 $('bView').onclick = () => showPile('Descarte do jogador', G.disc);
 $('bExile').onclick = () => showPile('Descarte dos suprimentos fechados (eliminadas)', G.exile);
+
+/* ---------- Botão Regras: resumo para jogar ---------- */
+function showRules() {
+  const dia = (bg, t) => `<span style="display:inline-block;background:${bg};color:#fff;font-weight:700;border-radius:4px;padding:0 6px">${t}</span>`;
+  openModal(`<h3>📖 Regras resumidas</h3><div style="max-width:820px;max-height:580px;overflow:auto;text-align:left;font-size:16px;line-height:1.4;padding-right:8px">
+    <h4>Objetivo</h4><p>Cumpra todos os objetivos da carta de <b>Missão</b> antes que um dos seus 3 marcadores (<b>ferimentos, fome, sede</b>) chegue a <b>${CONFIG.maxStat}</b>. Se isso acontecer, você morre.</p>
+    <h4>O turno</h4><ol>
+      <li><b>Compre</b> até ter ${CONFIG.handSize} cartas na mão.</li>
+      <li><b>Jogue</b> cartas da mão (clique nelas). Sempre guarde <b>1 suprimento</b> na mão: a última carta não pode ser jogada. <b>Fome</b> e <b>Sede</b> são obrigatórias e sobem o marcador +1 quando jogadas.</li>
+      <li><b>Ande</b> pelo mapa, <b>lute</b> e <b>arrombe</b> com o que as cartas deram.</li>
+      <li>Clique em <b>Comprar »</b> e gaste as lanternas em suprimentos.</li>
+      <li>Tudo vai para o seu <b>descarte</b> e começa um novo turno.</li></ol>
+    <h4>Ícones das cartas</h4><p>${dia('#d4b400', '👟 Movimento')} cada ponto = 1 passo no mapa. ${dia('#c8232c', '✊ Ataque')} usado contra criaturas. ${dia('#3a9bd9', '🔋 Lanterna')} é a moeda para comprar. O que sobrar no fim do turno se perde. Se a carta tem <b>texto</b>, o jogo pergunta se você quer usar o efeito (um <b>X vermelho</b> elimina a carta). O número no círculo é o custo.</p>
+    <h4>O mapa</h4><ul>
+      <li>Você começa na <b>Casa</b>. Gaste 1 movimento para ir a uma carta vizinha ligada pelas <b>setas</b> da carta em que está. A <b>cor da seta</b> indica o baralho de onde vem a carta vizinha: ${dia('#e8892b', 'laranja')} bairro, ${dia('#2b9de8', 'azul')} cidade, ${dia('#1fa24a', 'verde')} floresta.</li>
+      <li>Cartas viradas para baixo são reveladas ao chegar. Água, comida e curativos das cartas baixam os marcadores.</li>
+      <li><b>Criatura</b> (diamante vermelho com número): você precisa de ataque igual ou maior que a força. Cada ponto que faltar vira <b>1 ferimento</b>. Resolva o combate antes de se mover.</li>
+      <li><b>Local "?"</b> (diamante amarelo): arrombe uma vez com um <b>Pé de Cabra</b>; você vê um suprimento fechado e decide se fica com ele.</li></ul>
+    <h4>Suprimentos</h4><ul>
+      <li><b>Abertos</b> (mercado): comida, água, botas, pé de cabra e pilhas. <b>Fechados</b>: 5 cartas visíveis também à venda. Compra só na fase de compra, pagando com lanternas; a carta vai para o seu <b>descarte</b>.</li>
+      <li>Comida e água baixam fome e sede e são eliminadas ao usar. <b>Cartas cinza</b> são armadilhas: sobem +1 em fome ou sede.</li></ul>
+    <h4>Dias</h4><p>Quando o seu baralho acaba, o descarte é embaralhado e passa <b>1 dia</b>. Algumas missões têm prazo em dias (por exemplo, estar sobre o Portal num dia certo).</p>
+    <h4>Dica</h4><p>Segure o dedo (ou o mouse) sobre qualquer carta para ampliá-la e ler os detalhes.</p>
+  </div><div class="row"><button class="main" onclick="closeModal()">Fechar</button></div>`);
+}
+$('bRulesTxt').onclick = showRules;
 $('bCfg').onclick = showCfg;
 $('bCfg2').onclick = showCfg;
 $('bRules').onclick = () => { if (confirmReset) { confirmReset = false; showIntro('pick'); } else { confirmReset = true; toast('Clique ↺ de novo para reiniciar'); setTimeout(() => confirmReset = false, 3000); } };
