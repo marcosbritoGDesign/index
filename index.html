@@ -271,30 +271,30 @@ const MISSIONS = [
     ],
     win: 'Seu irmão estava escondido na escola, assustado, mas inteiro. Seu pai, à beira do lago, exausto e com o olhar perdido, só conseguiu abraçar vocês dois. Juntos, voltaram para casa antes de escurecer, trancaram as portas, empilharam os móveis contra as janelas e ficaram em silêncio, ouvindo a cidade gritar lá fora. Foi só o primeiro dia.' },
   { n: 2, name: 'Cadê todo mundo', img: IMG('missao2'), pass: 'RUINA',
-    lore: ['Dois dias depois do ataque, a gritaria parou. Nenhuma sirene, nenhum carro, nenhum grito. Ou morreram todos, ou fugiram, ou estão escondidos como você.', 'Você deixa a família trancada em casa e sai para descobrir a verdade: percorra o bairro inteiro e arrombe a Delegacia e a Rádio atrás de respostas.'],
+    lore: ['Dois dias depois do ataque, a gritaria parou. Nenhuma sirene, nenhum carro, nenhum grito. Ou morreram todos, ou fugiram, ou estão escondidos como você.', 'Você deixa a família trancada em casa e sai para descobrir a verdade: percorra o bairro inteiro e arrombe locais atrás de informações. Esse silêncio é perigoso...'],
     goals: [
       { id: 'a', type: 'reveal', color: 'orange', short: 'Revelar o bairro (laranja)' },
       { id: 'b', type: 'pry', name: 'Delegacia', short: 'Arrombar a Delegacia ?' },
       { id: 'c', type: 'pry', name: 'Rádio', short: 'Arrombar a Rádio ?' },
     ],
-    win: 'Na Delegacia você encontrou um mural cheio de avisos de evacuação rasgados. Na Rádio, uma fita repetia a mesma frase até o chiado engolir tudo: "fiquem onde estão". Ninguém veio buscar ninguém. Não há ajuda a caminho, e a comida da casa não vai durar.' },
+    win: 'Na Delegacia você encontrou um mural cheio de avisos de evacuação rasgados. Na Rádio, uma fita repetia a mesma frase até o chiado engolir tudo: "fiquem onde estão". Ninguém irá vir te salvar. Não há ajuda a caminho. Racionem a comida... é o nosso fim...' },
   { n: 3, name: 'Sem saliva', img: IMG('missao3'), pass: 'CINZA',
-    lore: ['Dois meses se passaram desde o ataque. A cidade queima, a água acabou, e não há mais nada na rua além daquelas coisas… A sua garganta já nem lembra o que é saliva.', 'Vá até a Praça, atrás de água, e arrombe 2 locais ?: talvez tenhamos sorte.'],
+    lore: ['Dois meses se passaram desde o ataque. A cidade queima, a água acabou, e não há mais nada na rua além daquelas coisas… A sua garganta já nem lembra o que é saliva.', 'Vá até a Praça, atrás de água, e arrombe alguns locais. Talvez tenhamos sorte.'],
     rule: 'Comece com +3 no contador de Sede.',
     goals: [
       { id: 'a', type: 'visit', name: 'Praça', short: 'Ir até a Praça' },
       { id: 'b', type: 'yellowQ', need: 2, short: 'Arrombar locais ?' },
     ],
-    win: 'Na Praça, entre barracas viradas e cartazes de feira, você finalmente achou o que procurava: garrafas de água esquecidas sob uma lona, ainda lacradas. Com os locais arrombados, a garganta voltou a ter o que molhar. Mas as prateleiras vazias contam a verdade: a cidade já não tem mais nada a oferecer.' },
+    win: 'Na Praça, entre barracas viradas e cartazes de feira, você finalmente achou o que procurava: garrafas de água esquecidas sob uma lona. Com os locais arrombados, o ânimo melhorou, só um pouco. Mas as prateleiras vazias contam a verdade: a cidade já não tem mais nada a oferecer.' },
   { n: 4, name: 'Fuga', img: IMG('missao4'), pass: 'ROTAS',
-    lore: ['Boatos correm que a cidade vizinha está bem melhor que a sua. Vamos tentar?', 'Procure combustível no Posto de Gasolina, arrombe o Hospital ? e depois o carro ? na Saída da cidade.'],
+    lore: ['Você encontrou um vizinho que estava saindo da cidade. Ele disse que a cidade vizinha está bem melhor que a sua. Será que conseguimos chegar lá?', 'Vamos procurar gasolina e um carro que ainda funcione. Esperança é sempre melhor do que viver por nada.'],
     rule: 'No início do jogo, remova 4 cartas do baralho de bairro (laranja).', removeOrange: 4,
     goals: [
       { id: 'a', type: 'visit', name: 'Posto de Gasolina', short: 'Achar o Posto de Gasolina' },
       { id: 'b', type: 'pry', name: 'Hospital', short: 'Arrombar o Hospital ?' },
       { id: 'c', type: 'pry', name: 'Saída da cidade', short: 'Arrombar o carro (Saída)' },
     ],
-    win: 'No Posto de Gasolina você encheu o galão; no Hospital, levou ataduras e remédios. O carro da Saída da cidade ainda tinha a chave na ignição e meio tanque. A estrada se abriu à sua frente, até que um bloqueio de carros queimados a fechou. Dali em diante, só a pé, pela floresta.' },
+    win: 'No Posto de Gasolina você conseguiu algum combustível. Ao passar pelo hospital, uma pessoa pedia ajuda no terraço; em outro momento você até poderia ir ajudá-la, mas você não é mais essa pessoa. Você consegue dar partida em um carro na saída da cidade. A estrada se abriu à sua frente, e o vento no rosto deu um pouco de paz. Espero que dure um pouco...' },
   { n: 5, name: 'Socorro', img: IMG('missao5'), pass: 'SINAL',
     lore: ['Já na cidade vizinha, o celular tocou: "Me ajuda!!? … shhh". A ligação caiu. Seu amigo foi atacado e está escondido na floresta.', 'Tente conseguir sinal na Rádio e depois ache a Caminhonete dele, em algum lugar entre as árvores.'],
     rule: 'No início do jogo, 3 cartas do baralho azul são removidas.', removeBlue: 3,
@@ -302,15 +302,15 @@ const MISSIONS = [
       { id: 'a', type: 'visit', name: 'Rádio', short: 'Achar a Rádio' },
       { id: 'b', type: 'visit', name: 'Caminhonete', short: 'Achar a Caminhonete' },
     ],
-    win: 'A Caminhonete estava tombada entre as árvores, com o rádio ainda chiando. Seu amigo estava embaixo do banco, ferido e quase sem voz. Você o carregou até a estrada, e ele só conseguiu sussurrar: "o portal… eles falam de um portal".' },
+    win: 'A Caminhonete estava tombada entre as árvores, com o rádio ainda chiando. Seu amigo estava embaixo do banco, ferido e quase sem voz. Você o carregou até a estrada, e ele só conseguiu sussurrar: "uma saída… eles falam em uma saída".' },
   { n: 6, name: 'Última chance', img: IMG('missao6'), pass: 'PORTA',
-    lore: ['A cidade nova parece pior que a anterior, mas descobrimos um portal que dizem ser capaz de nos tirar desse inferno. Será?', 'Junte mantimentos, resgate seu irmão no Posto de Gasolina e esteja sobre o Portal no 8º dia.'],
+    lore: ['A cidade nova parece pior que a anterior, mas descobrimos um portal que dizem ser capaz de nos tirar daqui. É possível ver e ouvir pássaros através dele. Observamos o portal por dias e parece que ele se fecha um pouco mais a cada dia. Há tantos demônios em volta... o que eles estão fazendo?', 'Temos que esperar o momento certo para atravessá-lo. É a nossa última chance...'],
     goals: [
       { id: 'a', type: 'yellowQ', need: 2, short: 'Arrombar 2 locais ?' },
       { id: 'b', type: 'visit', name: 'Posto de Gasolina', short: 'Resgatar o irmão (Posto)' },
       { id: 'c', type: 'portal', name: 'Portal', day: 8, short: 'Portal no dia 8' },
     ],
-    win: 'Você encontrou o seu irmão no posto de gasolina, magro, assustado, mas vivo. Juntos, com as últimas forças e os poucos suprimentos que restavam, atravessaram a floresta até o brilho laranja que pulsava entre as árvores. O portal vibrava como uma ferida aberta no ar. Você segurou a mão dele, respirou fundo e deu o último passo. Atrás de vocês, a cidade ficou em silêncio pela última vez. Você teve a sua chance, e a aproveitou.' },
+    win: 'Você encontrou o seu irmão, magro, assustado, mas vivo. Juntos, com as últimas forças e os poucos suprimentos que restavam, atravessaram a floresta até o brilho laranja que pulsava entre as árvores. O portal vibrava como uma ferida aberta no ar, e após muita dificuldade conseguiram chegar perto o suficiente, respiraram fundo e deram o último passo. Atrás de vocês, a cidade ficou em silêncio pela última vez. Você teve a sua chance, mas e agora? Para onde fomos?' },
 ];
 let MI = 0, MISSION = MISSIONS[0];
 
@@ -467,7 +467,7 @@ function stat(k, d) {
 }
 const STAT_NAME = { wound: 'ferimentos', hunger: 'fome', thirst: 'sede' };
 const LORE = {
-  wound: 'Você sentiu o último golpe antes de ouvi-lo. O asfalto estava frio contra o seu rosto, e o barulho da cidade foi ficando distante, como se alguém fechasse uma porta atrás de você. Pensou no seu irmão, no posto de gasolina, na promessa que não vai cumprir. As ruas continuam a mesma coisa de sempre: silenciosas, quebradas, famintas. Seus ferimentos eram fundos demais, e ninguém ficou para estancá-los.',
+  wound: 'Você sentiu o último golpe antes de ouvi-lo. O asfalto estava frio contra o seu rosto, e o barulho da cidade foi ficando distante, como se alguém fechasse uma porta atrás de você. Você pensou na sua família, na promessa que não vai cumprir. As ruas continuam a mesma coisa de sempre: silenciosas, quebradas, famintas. Seus ferimentos eram fundos demais, e ninguém ficou para estancá-los.',
   hunger: 'Há dias o seu estômago deixou de reclamar, e isso devia ter sido o aviso. As pernas pararam de obedecer perto de uma loja saqueada, entre prateleiras vazias que já não cheiravam a nada. Você ainda procurou uma lata esquecida no fundo do balcão, mas as mãos tremiam demais para alcançá-la. A fome não chegou com barulho; ela apenas foi tomando tudo, até sobrar o silêncio.',
   thirst: 'A garganta rachou primeiro, depois a voz. Você viu o reflexo do sol numa poça de óleo e, por um instante, acreditou que era água. O calor dentro dos prédios abandonados grudava na pele, e cada passo ficou mais pesado que o anterior. Ao fim, a única coisa que você conseguiu ouvir foi o próprio coração, cada vez mais devagar, enquanto a cidade seguia seca e indiferente ao seu nome.',
 };
@@ -1063,7 +1063,7 @@ function showIntro(step, arg) {
   } else if (step === 'day') {
     const M = MISSION, first = M.n === 1;
     el.innerHTML = first
-      ? `<div class="ibox"><div class="dtitle" style="font-size:64px;color:#d9b44a;text-shadow:0 0 24px #7a5a0a">DIA 1</div><p>As ruas ficaram em silêncio, e o silêncio está cheio de olhos. Antes de tentar qualquer coisa, você precisa se equipar: invadir casas, lojas e postos abandonados atrás de comida, água e armas que ainda prestem. Só então poderá ir buscar seu irmão, preso no posto de gasolina, e atravessar a cidade até o portal na floresta, ao norte, que se fecha um pouco mais a cada dia.</p><p>Cada dia perdido é uma chance a menos.</p><p style="font-size:24px">Boa sorte.</p><button class="main" style="font-size:20px;padding:10px 30px" id="dGo">Começar</button></div>`
+      ? `<div class="ibox"><div class="dtitle" style="font-size:64px;color:#d9b44a;text-shadow:0 0 24px #7a5a0a">DIA 1</div><p>As ruas ficaram em silêncio, e o silêncio está cheio de olhos. Antes de tentar qualquer coisa, você precisa se equipar: invadir casas, lojas e postos abandonados atrás de comida, água e armas que ainda prestem. Seus familiares ainda estão na cidade lutando para sobreviver; você tentará, com todas as forças, trazê-los para casa em segurança.</p><p style="font-size:24px">Boa sorte.</p><button class="main" style="font-size:20px;padding:10px 30px" id="dGo">Começar</button></div>`
       : `<div class="ibox"><div class="dtitle" style="font-size:54px;color:#d9b44a;text-shadow:0 0 24px #7a5a0a">MISSÃO ${M.n}</div><h2 style="margin:-6px 0 10px">${M.name}</h2>${M.lore.map(t => `<p>${t}</p>`).join('')}${M.rule ? `<p style="color:#e05a4a">${M.rule}</p>` : ''}<p style="font-size:24px">Boa sorte.</p><button class="main" style="font-size:20px;padding:10px 30px" id="dGo">Começar</button></div>`;
     $('dGo').onclick = () => { el.classList.remove('show'); G.handFlash = true; render(); };
   } else if (step === 'mission') {
